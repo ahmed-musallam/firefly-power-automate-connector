@@ -1,0 +1,62 @@
+{
+  "properties": {
+    "capabilities": [],
+    "connectionParameters": {
+      "clientId": {
+        "type": "securestring",
+        "uiDefinition": {
+          "constraints": { "required": "true" },
+          "description": "Adobe IMS Client ID (used for x-api-key and token).",
+          "displayName": "Client ID",
+          "tooltip": "Your Firefly/Adobe API Client ID"
+        }
+      },
+      "clientSecret": {
+        "type": "securestring",
+        "uiDefinition": {
+          "constraints": { "required": "true" },
+          "description": "Adobe IMS Client Secret for Server-To-Server auth.",
+          "displayName": "Client Secret",
+          "tooltip": "Your Firefly/Adobe API Client Secret"
+        }
+      },
+      "scopes": {
+        "type": "string",
+        "uiDefinition": {
+          "constraints": { "required": "true" },
+          "description": "IMS OAuth scopes (e.g. openid, AdobeID, firefly_api).",
+          "displayName": "Scopes",
+          "tooltip": "Space-separated IMS scopes"
+        }
+      }
+    },
+    "iconBrandColor": "#FF0000",
+    "scriptOperations": [],
+    "policyTemplateInstances": [
+      {
+        "templateId": "setheader",
+        "parameters": {
+          "x-ms-apimTemplateParameter.name": "X-IMS-ClientId",
+          "x-ms-apimTemplateParameter.value": "@connectionParameters('clientId')",
+          "x-ms-apimTemplate-policySection": "Request"
+        }
+      },
+      {
+        "templateId": "setheader",
+        "parameters": {
+          "x-ms-apimTemplateParameter.name": "X-IMS-ClientSecret",
+          "x-ms-apimTemplateParameter.value": "@connectionParameters('clientSecret')",
+          "x-ms-apimTemplate-policySection": "Request"
+        }
+      },
+      {
+        "templateId": "setheader",
+        "parameters": {
+          "x-ms-apimTemplateParameter.name": "X-IMS-Scopes",
+          "x-ms-apimTemplateParameter.value": "@connectionParameters('scopes')",
+          "x-ms-apimTemplate-policySection": "Request"
+        }
+      }
+    ]
+  }
+}
